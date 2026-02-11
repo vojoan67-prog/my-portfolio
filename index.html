@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Digital Business Card</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      align-items: center;
+      display: flex;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: cursive, fantasy;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .card {
+      padding: 40px;
+      width: 100%;
+      max-width: 400px;
+      background: #ffff;
+      border-radius: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    .card:hover{
+      transform: translateY(-5px);
+    }
+    .avatar {
+       width: 120px;
+       height: 120px;
+       margin: 0 auto 20px;
+       color: white;
+       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 40px;
+      font-weight: bold;
+     }
+    h1  {
+      font-size: 28px;
+      color: #333;
+      margin: 10px 0 5px;
+    }
+    .title {
+      font-size: 18px;
+      margin-bottom: 25px;
+      font-weight: 600;
+      color: #667eea;
+    }
+    .info {
+      color: #555;
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .info-item:last-child {
+      margin-bottom: 0;
+    }
+    .icon {
+      width: 30px;
+      font-size: 20px;
+      margin-right: 10px;
+    }
+    button {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-weight: bold;
+      padding: 15px 30px;
+      border-radius: 50px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 50px rgba(102, 126, 234, 0.3);
+    }
+    .message {
+      display: none;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+    .message.show {
+      display: block;
+      animation: slideIn 0.5s ease;
+    }
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .success {
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      background: lch(88.55% 8.15 253.71);
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="avatar" id="avatar">JD</div>
+  <h1 id="name">Jane Doe</h1>
+  <div class="title" id="jobTitle">Frontend Developer</div>
+  <div class="info">
+    <div class="info-item">
+      <span class="icon">@</span>
+      <span id="email">jane.doe@example.com</span>
+    </div>
+    <div class="info-item">
+      <span class="icon"></span>
+      <span id="location">San Francisco, CA</span>
+    </div>
+  </div>
+  <button id="contactBtn">Copy Email</button>
+  <div id="messageBox" class="message">
+    Email copied to clipboard!
+  </div>
+</div>
+<script>
+  const contactBtn = document.getElementById('contactBtn');
+  const messageBox = document.getElementById('messageBox');
+  const emailElement = document.getElementById('email');
+  contactBtn.addEventListener('click', function()  {
+    const email = emailElement.textContent;
+    navigator.clipboard.writeText(email).then(function(){
+      messageBox.textContent = 'Email copied to clipboard!';
+      messageBox.classList.add('show', 'success');
+      setTimeout(function () {
+        messageBox.classList.remove('show', 'success');
+      }, 3000);
+    }).catch(function() {
+      messageBox.textContent = 'Failed to copy email';
+      messageBox.classList.add('show');
+      setTimeout(function () {
+        messageBox.classList.remove('show');
+      }, 3000);
+    });
+  });
+  const avatar = document.getElementById('avatar');
+  const nameElement = document.getElementById('name');
+  const jobTitle = document.getElementById('jobTitle');
+  let isAlternate = false;
+  avatar.addEventListener('click', function() {
+     if (!isAlternate) {
+       avatar.textContent = 'JS';
+       nameElement.textContent = 'John Smith';
+       jobTitle.textContent = 'Backend Developer';
+       emailElement.textContent = 'john.smith@example.com';
+       let phone;
+       phone.textContent = '+1 (555) 987-6543';
+       location.textContent = 'New York, NY';
+       isAlternate = true;
+     } else {
+       avatar.textContent = 'JD';
+       nameElement.textContent = 'Jane Doe';
+       jobTitle.textContent = 'Frontend Developer';
+       emailElement.textContent = 'Jane.Doe@example.com';
+       let phone;
+       phone.textContent = '+1 (555) 123-4567';
+       location.textContent = 'San Francisco, CA';
+       isAlternate = false;
+     }
+  });
+</script>
+</body>
+</html>
